@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    name: Type-check and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+
+  api:
+    name: Docker stack + Postman
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up -d --build
+      - name: Wait for API
+        run: |
+          for i in $(seq 1 60); do curl -sf localhost:3000/health && exit 0; sleep 2; done
+          docker compose logs; exit 1
+      - run: npx --yes newman@6 run postman/hotel-offer-orchestrator.postman_collection.json
+      - if: failure()
+        run: docker compose logs

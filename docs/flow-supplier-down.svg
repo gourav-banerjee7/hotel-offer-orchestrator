@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="900" height="460" role="img" aria-label="Sad path: Supplier B is down">
+
+<style>
+  .bg{fill:#ffffff}.box{fill:#f6f8fa;stroke:#d0d7de;stroke-width:1.5}
+  .lbl{fill:#1f2328;font:600 14px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+  .sub{fill:#57606a;font:12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+  .cap{fill:#1f2328;font:600 15px -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+  .title{fill:#57606a;font:600 12px -apple-system,Segoe UI,Helvetica,Arial,sans-serif;letter-spacing:.08em}
+  .wire{stroke:#d0d7de;stroke-width:1.5;fill:none;stroke-dasharray:4 4}
+  .tag{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace}
+  .req{fill:#0969da}.ok{fill:#1a7f37}.bad{fill:#cf222e}.cache{fill:#9a6700}
+  .tagbg{fill:#ffffff;stroke:#d0d7de}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#0d1117}.box{fill:#161b22;stroke:#30363d}.lbl,.cap{fill:#e6edf3}.sub,.title{fill:#8b949e}
+    .wire{stroke:#30363d}.req{fill:#4493f8}.ok{fill:#3fb950}.bad{fill:#f85149}.cache{fill:#d29922}
+    .tagbg{fill:#161b22;stroke:#30363d}
+  }
+</style>
+
+<rect class="bg" width="900" height="460" rx="14"/>
+<text class="title" x="24" y="30">SAD PATH: SUPPLIER B IS DOWN</text>
+<path class="wire" d="M 120.0 205 L 190.0 205"/>
+<path class="wire" d="M 310.0 205 L 375.0 205"/>
+<path class="wire" d="M 545.0 205 L 690.0 80"/>
+<path class="wire" d="M 545.0 205 L 690.0 330"/>
+<path class="wire" d="M 460 237.0 L 460 352.0"/>
+<path class="wire" d="M 250 230.0 L 385.0 375"/>
+<rect class="bad" x="686.0" y="301.0" width="148" height="58" rx="12" opacity="0" fill-opacity="0.18"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2080;0.2100;0.2700;0.2720;1" dur="14s" repeatCount="indefinite"/></rect>
+<rect class="bad" x="686.0" y="301.0" width="148" height="58" rx="12" opacity="0" fill-opacity="0.18"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2980;0.3000;0.3600;0.3620;1" dur="14s" repeatCount="indefinite"/></rect>
+<rect class="bad" x="686.0" y="301.0" width="148" height="58" rx="12" opacity="0" fill-opacity="0.18"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3880;0.3900;0.4500;0.4520;1" dur="14s" repeatCount="indefinite"/></rect>
+<rect class="ok" x="371.0" y="169.0" width="178" height="72" rx="12" opacity="0" fill-opacity="0.18"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4780;0.4800;0.5800;0.5820;1" dur="14s" repeatCount="indefinite"/></rect>
+<rect class="bad" x="686.0" y="51.0" width="148" height="58" rx="12" opacity="0" fill-opacity="0.18"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8680;0.8700;0.9800;0.9820;1" dur="14s" repeatCount="indefinite"/></rect>
+<rect class="bad" x="686.0" y="301.0" width="148" height="58" rx="12" opacity="0" fill-opacity="0.18"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8680;0.8700;0.9800;0.9820;1" dur="14s" repeatCount="indefinite"/></rect>
+<rect class="box" x="20.0" y="180.0" width="100" height="50" rx="10"/>
+<text class="lbl" x="70" y="210" text-anchor="middle">Client</text>
+<rect class="box" x="190.0" y="180.0" width="120" height="50" rx="10"/>
+<text class="lbl" x="250" y="210" text-anchor="middle">Express API</text>
+<rect class="box" x="375.0" y="173.0" width="170" height="64" rx="10"/>
+<text class="lbl" x="460" y="210" text-anchor="middle">Temporal workflow</text>
+<rect class="box" x="690.0" y="55.0" width="140" height="50" rx="10"/>
+<text class="lbl" x="760" y="85" text-anchor="middle">Supplier A</text>
+<rect class="box" x="690.0" y="305.0" width="140" height="50" rx="10"/>
+<text class="lbl" x="760" y="335" text-anchor="middle">Supplier B</text>
+<rect class="box" x="385.0" y="352.0" width="150" height="46" rx="10"/>
+<text class="lbl" x="460" y="380" text-anchor="middle">Redis (ZSET)</text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0080;0.0100;0.1000;0.1020;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 120.0 205.0 L 190.0 205.0 L 310.0 205.0 L 375.0 205.0" keyPoints="0;0;1;1" keyTimes="0;0.0100;0.1000;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="req"/><rect class="tagbg" x="-59.5" y="-38" width="119.0" height="20" rx="10"/><text class="tag req" x="0" y="-24" text-anchor="middle">GET ?city=delhi</text></g>
+<text class="cap" x="450.0" y="438" text-anchor="middle" opacity="0">1. Request reaches the workflow as usual<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0080;0.0100;0.1100;0.1120;1" dur="14s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1180;0.1200;0.1900;0.1920;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 545.0 205.0 L 690.0 80.0" keyPoints="0;0;1;1" keyTimes="0;0.1200;0.1900;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="req"/></g>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1180;0.1200;0.1900;0.1920;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 545.0 205.0 L 690.0 330.0" keyPoints="0;0;1;1" keyTimes="0;0.1200;0.1900;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="req"/></g>
+<text class="cap" x="450.0" y="438" text-anchor="middle" opacity="0">2. Both suppliers called in parallel<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1180;0.1200;0.2000;0.2020;1" dur="14s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2080;0.2100;0.5800;0.5820;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 690.0 80.0 L 545.0 205.0" keyPoints="0;0;1;1" keyTimes="0;0.2100;0.2800;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="ok"/><rect class="tagbg" x="-77.0" y="-38" width="154.0" height="20" rx="10"/><text class="tag ok" x="0" y="-24" text-anchor="middle">Supplier A: 4 hotels</text></g>
+<text class="tag bad" x="760" y="382" text-anchor="middle" opacity="0">503 · attempt 1/3<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2080;0.2100;0.2700;0.2720;1" dur="14s" repeatCount="indefinite"/></text>
+<text class="tag bad" x="760" y="382" text-anchor="middle" opacity="0">503 · attempt 2/3<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2980;0.3000;0.3600;0.3620;1" dur="14s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2480;0.2500;0.2950;0.2970;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 545.0 205.0 L 690.0 330.0" keyPoints="0;0;1;1" keyTimes="0;0.2500;0.2950;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="bad"/></g>
+<text class="tag bad" x="760" y="382" text-anchor="middle" opacity="0">503 · attempt 3/3<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3880;0.3900;0.4500;0.4520;1" dur="14s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3380;0.3400;0.3850;0.3870;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 545.0 205.0 L 690.0 330.0" keyPoints="0;0;1;1" keyTimes="0;0.3400;0.3850;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="bad"/></g>
+<text class="cap" x="450.0" y="438" text-anchor="middle" opacity="0">3. Supplier B returns 503; Temporal retries with backoff (3 attempts)<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2080;0.2100;0.4600;0.4620;1" dur="14s" repeatCount="indefinite"/></text>
+<text class="tag ok" x="460" y="160" text-anchor="middle" opacity="0">allSettled → continue with Supplier A only<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4780;0.4800;0.5800;0.5820;1" dur="14s" repeatCount="indefinite"/></text>
+<text class="cap" x="450.0" y="438" text-anchor="middle" opacity="0">4. Workflow continues with the supplier that answered<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4780;0.4800;0.5800;0.5820;1" dur="14s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5880;0.5900;0.6500;0.6520;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 460.0 237.0 L 460.0 352.0" keyPoints="0;0;1;1" keyTimes="0;0.5900;0.6500;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="cache"/><rect class="tagbg" x="-56.0" y="-38" width="112.0" height="20" rx="10"/><text class="tag cache" x="0" y="-24" text-anchor="middle">ZADD (partial)</text></g>
+<text class="cap" x="450.0" y="438" text-anchor="middle" opacity="0">5. Partial list cached<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5880;0.5900;0.6600;0.6620;1" dur="14s" repeatCount="indefinite"/></text>
+<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6680;0.6700;0.8300;0.8320;1" dur="14s" repeatCount="indefinite"/><animateMotion path="M 375.0 205.0 L 310.0 205.0 L 190.0 205.0 L 120.0 205.0" keyPoints="0;0;1;1" keyTimes="0;0.6700;0.7700;1" calcMode="linear" dur="14s" repeatCount="indefinite"/><circle r="7" class="ok"/><rect class="tagbg" x="-150.5" y="-38" width="301.0" height="20" rx="10"/><text class="tag ok" x="0" y="-24" text-anchor="middle">200 + X-Unavailable-Suppliers: Supplier B</text></g>
+<text class="cap" x="450.0" y="438" text-anchor="middle" opacity="0">6. 200 with what we have, and a header saying who was missing<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6680;0.6700;0.8600;0.8620;1" dur="14s" repeatCount="indefinite"/></text>
+<text class="cap bad" x="450.0" y="438" text-anchor="middle" opacity="0">If both suppliers fail → non-retryable failure → 502<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.8680;0.8700;0.9800;0.9820;1" dur="14s" repeatCount="indefinite"/></text>
+</svg>

@@ -10,7 +10,15 @@ export async function fetchSupplierHotels(supplier: SupplierId, city: string): P
     // Throwing lets Temporal retry according to the workflow's retry policy.
     throw new Error(`Supplier ${supplier} responded ${res.status}`);
   }
-  const hotels = (await res.json()) as SupplierHotel[];
+  const body: unknown = await res.json();
+  if (!Array.isArray(body)) throw new Error(`Supplier ${supplier} returned a non-array body`);
+  // Drop malformed entries rather than letting one bad record break the comparison.
+  const hotels = body.filter(
+    (h): h is SupplierHotel => typeof h?.name === 'string' && h.name.trim() !== '' && Number.isFinite(h?.price),
+  );
+  if (hotels.length < body.length) {
+    log.warn('Dropped malformed supplier records', { supplier, dropped: body.length - hotels.length });
+  }
   log.info('Fetched supplier hotels', { supplier, city, count: hotels.length });
   return hotels;
 }

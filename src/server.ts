@@ -49,6 +49,8 @@ async function main() {
   app.get('/api/hotels', async (req, res) => {
     const city = typeof req.query.city === 'string' ? req.query.city.trim().toLowerCase() : '';
     if (!city) throw new HttpError(400, 'city query parameter is required');
+    // City ends up in a Redis key and a workflow ID, so keep it to plain names.
+    if (!/^[a-z][a-z .-]{0,63}$/.test(city)) throw new HttpError(400, 'city must be a plain city name');
 
     const minPrice = parsePrice(req.query.minPrice, 'minPrice');
     const maxPrice = parsePrice(req.query.maxPrice, 'maxPrice');
@@ -109,7 +111,18 @@ async function main() {
     res.status(500).json({ error: 'Internal server error' });
   });
 
-  app.listen(config.port, () => console.log(`API listening on :${config.port}`));
+  const server = app.listen(config.port, () => console.log(`API listening on :${config.port}`));
+
+  // Graceful shutdown: stop taking requests, let in-flight ones finish, then close clients.
+  const shutdown = (signal: string) => {
+    console.log(`${signal} received, shutting down`);
+    server.close(async () => {
+      await Promise.allSettled([redis.quit(), connection.close()]);
+      process.exit(0);
+    });
+  };
+  process.once('SIGTERM', () => shutdown('SIGTERM'));
+  process.once('SIGINT', () => shutdown('SIGINT'));
 }
 
 main().catch((err) => {

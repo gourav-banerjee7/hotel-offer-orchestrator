@@ -285,7 +285,7 @@ Mock data covers `delhi` (overlapping names across both suppliers) and `mumbai`.
 |---|---|---|
 | Unit ([`selectBestOffers.test.ts`](src/lib/selectBestOffers.test.ts)) | Dedupe, cheapest wins, name normalisation, ties, empty input | `npm test` |
 | Workflow ([`workflows.test.ts`](src/temporal/workflows.test.ts)) | The real workflow on a local Temporal test server with stubbed activities: both up, one down (asserts exactly 3 attempts and the partial result), both down (fails, nothing cached) | `npm test` |
-| API ([Postman collection](postman/hotel-offer-orchestrator.postman_collection.json)) | The full Docker stack: overlaps for `delhi`, price filter, city with no results, validation, Supplier B down (health `503`, partial `200` with the header), restore | `npx newman run postman/hotel-offer-orchestrator.postman_collection.json` |
+| API ([Postman collection](postman/hotel-offer-orchestrator.postman_collection.json)) | 28 requests in 6 folders against the full Docker stack: health, search (`delhi` overlaps, `mumbai`, case-insensitive city, no results), price filters (range, min only, max only, no matches), bad requests, supplier outage (one down → partial `200` with the header, both down → `502`, recovery) and the raw mock suppliers. Every request has a saved example response | `npx newman run postman/hotel-offer-orchestrator.postman_collection.json` |
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs all three on every push and pull request: type-check and tests, then `docker compose up` plus Newman against the real stack.
 
